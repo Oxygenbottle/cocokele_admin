@@ -1,0 +1,55 @@
+/* 基础重置 */
+:root {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  color: #213547;
+  background-color: #ffffff;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; }
+
+/* 取消模板默认居中和宽度限制 */
+#root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: initial;
+}
+
+/* 布局容器：用 min-height 覆盖整屏，不强制子级 100% 高度 */
+.app-shell-layout { min-height: 100vh; }
+.app-shell-layout .ant-layout { min-height: 100vh; }
+
+/* 表格与分页统一样式 */
+.ant-table {
+  background: #fff;
+}
+.ant-table + .ant-pagination,
+.ant-table-wrapper .ant-pagination {
+  margin-top: 16px;
+}
+.ant-pagination {
+  display: flex;
+  justify-content: flex-end;
+}
+.ant-pagination .ant-pagination-item,
+.ant-pagination .ant-pagination-prev,
+.ant-pagination .ant-pagination-next {
+  min-width: 32px;
+  height: 32px;
+  line-height: 32px;
+}
+
+/* 页面操作区与表格之间的间距 */
+.page-actions { margin-bottom: 16px; }
+
+/* 兼容暗色偏好，仍以浅色管理后台为主 */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: light; }
+}
